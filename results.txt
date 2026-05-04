@@ -1,0 +1,41 @@
+Loading data...
+Data shape: (2240, 93) training, (560, 93) testing
+
+--- Baseline Target ---
+Paper's Baseline (Extra Trees on raw features): 95.8%
+
+--- Building Improved Pipeline ---
+1. Selecting features using ExtraTrees feature importance...
+Features reduced from 93 to 47
+2. Applying StandardScaler...
+
+--- Training and Tuning Models ---
+Tuning ExtraTreesClassifier...
+Best ExtraTrees params: {'n_estimators': 300, 'min_samples_split': 2, 'max_depth': None}
+Tuning RandomForestClassifier...
+Best RandomForest params: {'n_estimators': 300, 'min_samples_split': 2, 'max_depth': 20}
+
+--- Building Soft Voting Ensemble ---
+
+--- Final Model Evaluation ---
+Ensemble Accuracy : 0.9911 (Paper's Baseline was 0.9580)
+Ensemble Precision: 0.9912
+Ensemble Recall   : 0.9911
+Ensemble F1-Score : 0.9911
+
+ SUCCESS: Improved accuracy by 3.31% over the paper's baseline of 95.8%!
+
+Detailed Classification Report:
+                 precision    recall  f1-score   support
+
+   female_angry       1.00      1.00      1.00        80
+ female_disgust       1.00      0.99      0.99        80
+    female_fear       1.00      1.00      1.00        80
+   female_happy       0.96      0.99      0.98        80
+ female_neutral       0.99      1.00      0.99        80
+     female_sad       1.00      1.00      1.00        80
+female_surprise       0.99      0.96      0.97        80
+
+       accuracy                           0.99       560
+      macro avg       0.99      0.99      0.99       560
+   weighted avg       0.99      0.99      0.99       560
